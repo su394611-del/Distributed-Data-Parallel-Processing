@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; script-src-attr 'none'; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; worker-src 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#070e1c"/>
+<meta name="author" content="Sudhanshu Shukla"/>
+<meta name="description" content="Follow Distributed LLM Training with PyTorch DDP step by step in 6 interactive diagrams."/>
+<link rel="canonical" href="https://su394611-del.github.io/Distributed-Data-Parallel-Processing/design/flow/"/>
+<meta property="og:type" content="article"/>
+<meta property="og:url" content="https://su394611-del.github.io/Distributed-Data-Parallel-Processing/design/flow/"/>
+<meta property="og:title" content="Distributed LLM Training with PyTorch DDP Flow Diagrams | Sudhanshu Shukla"/>
+<meta property="og:description" content="Follow Distributed LLM Training with PyTorch DDP step by step in 6 interactive diagrams."/>
+<meta property="og:image" content="https://su394611-del.github.io/assets/social-preview.png"/>
+<title>Distributed LLM Training with PyTorch DDP Flow Diagrams | Sudhanshu Shukla</title>
+<meta property="article:author" content="https://su394611-del.github.io/sudhanshu-shukla/">
+<link rel="author" href="https://su394611-del.github.io/sudhanshu-shukla/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"/>
+<meta property="og:site_name" content="Sudhanshu Shukla's AI Lab">
+<meta property="og:image:alt" content="Sudhanshu Shukla&#x27;s AI Lab: AI and generative AI engineering and research">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Distributed LLM Training with PyTorch DDP Flow Diagrams | Sudhanshu Shukla">
+<meta name="twitter:description" content="Follow Distributed LLM Training with PyTorch DDP step by step in 6 interactive diagrams.">
+<meta name="twitter:image" content="https://su394611-del.github.io/assets/social-preview.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://su394611-del.github.io/#author","name":"Sudhanshu Shukla","url":"https://su394611-del.github.io/sudhanshu-shukla/","sameAs":["https://www.linkedin.com/in/sudhanshu4284","https://github.com/su394611-del","https://huggingface.co/sudhanshu42844","https://dev.to/sudhanshu_shukla_b32404a1","https://orcid.org/0009-0008-1660-1544","https://scholar.google.com/citations?user=NCgVQ3QAAAAJ"],"givenName":"Sudhanshu","familyName":"Shukla","identifier":{"@type":"PropertyValue","propertyID":"ORCID","value":"0009-0008-1660-1544","url":"https://orcid.org/0009-0008-1660-1544"},"mainEntityOfPage":{"@id":"https://su394611-del.github.io/sudhanshu-shukla/#webpage"},"jobTitle":"AI solutions architect"},{"@type":"WebSite","@id":"https://su394611-del.github.io/#website","name":"Sudhanshu Shukla's AI Lab","url":"https://su394611-del.github.io/","inLanguage":"en","creator":{"@id":"https://su394611-del.github.io/#author"}},{"@type":"WebPage","@id":"https://su394611-del.github.io/Distributed-Data-Parallel-Processing/design/flow/#webpage","url":"https://su394611-del.github.io/Distributed-Data-Parallel-Processing/design/flow/","name":"Distributed LLM Training with PyTorch DDP Flow Diagrams | Sudhanshu Shukla","description":"Follow Distributed LLM Training with PyTorch DDP step by step in 6 interactive diagrams.","isPartOf":{"@id":"https://su394611-del.github.io/#website"},"author":{"@id":"https://su394611-del.github.io/#author"},"inLanguage":"en","mainEntity":{"@id":"https://su394611-del.github.io/Distributed-Data-Parallel-Processing/design/flow/#article"},"breadcrumb":{"@id":"https://su394611-del.github.io/Distributed-Data-Parallel-Processing/design/flow/#breadcrumb"}},{"@type":"TechArticle","name":"Distributed LLM Training with PyTorch DDP Flow Diagrams","url":"https://su394611-del.github.io/Distributed-Data-Parallel-Processing/design/flow/","description":"Follow Distributed LLM Training with PyTorch DDP step by step in 6 interactive diagrams.","inLanguage":"en","author":{"@id":"https://su394611-del.github.io/#author"},"headline":"Distributed LLM Training with PyTorch DDP Flow Diagrams","image":"https://su394611-del.github.io/assets/social-preview.png","@id":"https://su394611-del.github.io/Distributed-Data-Parallel-Processing/design/flow/#article","mainEntityOfPage":{"@id":"https://su394611-del.github.io/Distributed-Data-Parallel-Processing/design/flow/#webpage"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI Lab","item":"https://su394611-del.github.io/"},{"@type":"ListItem","position":2,"name":"Distributed LLM Training with PyTorch DDP","item":"https://su394611-del.github.io/Distributed-Data-Parallel-Processing/"},{"@type":"ListItem","position":3,"name":"Flow diagrams","item":"https://su394611-del.github.io/Distributed-Data-Parallel-Processing/design/flow/"}],"@id":"https://su394611-del.github.io/Distributed-Data-Parallel-Processing/design/flow/#breadcrumb"}]}</script>
+<!-- ailab:head:start --><script defer src="/assets/vue-3.5.13.global.prod.js"></script><link rel="stylesheet" href="/assets/ailab-chrome.css?v=20261223-p16"><script src="/assets/ailab-chrome.js?v=20261223-p16" defer></script><script defer src="/assets/privacy.js?v=20261124-consent2"></script><link rel="alternate" type="application/rss+xml" title="Sudhanshu Shukla’s AI Lab" href="https://su394611-del.github.io/feed.xml"><!-- ailab:head:end -->
+<link rel="stylesheet" href="/assets/diagrams/page.css?v=20261230-4">
+<link rel="stylesheet" href="/assets/diagrams/diagrams.css?v=20261230-1">
+<script defer src="/assets/diagrams/view.js?v=20261230-1"></script>
+<script defer src="/assets/diagrams/diagrams.js?v=20261230-1"></script>
+</head>
+<body class="ailab-page">
+<!-- ailab:header:start --><a class="ailab-skip" href="#ailab-content">Skip to content</a><header class="ailab-header ailab-sticky" id="ailab-top"><div class="ailab-wrap ailab-bar"><a class="ailab-brand" href="/" aria-label="Sudhanshu Shukla AI Lab · GenAI Engineering home"><span class="ailab-mark" aria-hidden="true">SS</span><span class="ailab-brand-text"><strong>Sudhanshu Shukla</strong> <small>AI Lab · GenAI Engineering</small></span></a><nav class="ailab-nav" aria-label="AI Lab"><details class="ailab-dd"><summary class="ailab-link">Projects<svg class="ailab-chev" aria-hidden="true" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary><div class="ailab-dd-panel"><div class="ailab-dd-grid"><div><div class="ailab-dd-group"><p class="ailab-group-label">Model training</p><ul><li><a class="ailab-proj" href="/MedSparse-Healthcare-LLM-From-Scratch/">MedSparse Healthcare LLM<small>38.8M sparse MoE, trained from scratch</small></a></li><li><a class="ailab-proj" href="/Pre-training-and-Fine-tuning/">LLM Fine-Tuning &amp; Preference Optimization<small>LoRA, SFT, DPO and ORPO</small></a></li><li><a class="ailab-proj" href="/Distributed-Data-Parallel-Processing/" aria-current="page">Distributed LLM Training with PyTorch DDP<small>torchrun, Gloo/NCCL, LoRA</small></a></li><li><a class="ailab-proj" href="/LLM-from-scratch/">Transformer Encoder from Scratch<small>Hand-built attention in PyTorch</small></a></li><li><a class="ailab-proj" href="/Full-Fine-Training-Pre-Training-Mid-Training/">DistilBERT Full vs. Frozen Fine-Tuning<small>Full encoder vs head-only training</small></a></li><li><a class="ailab-proj" href="/Transformers-Training/">Transformer Training &amp; Model Evaluation<small>DistilBERT classification walkthrough</small></a></li><li><a class="ailab-proj" href="https://huggingface.co/sudhanshu42844/my-tiny-llm" target="_blank" rel="noopener noreferrer">Tiny GPT-Style Language Model<span class="ailab-ext" aria-hidden="true"> ↗</span><small>1.06M parameters, on Hugging Face</small></a></li><li><a class="ailab-proj" href="https://huggingface.co/sudhanshu42844/medsparse-healthcare-miriad-sft" target="_blank" rel="noopener noreferrer">MedSparse MIRIAD SFT<span class="ailab-ext" aria-hidden="true"> ↗</span><small>Medical Q&amp;A checkpoint, on Hugging Face</small></a></li></ul></div></div><div><div class="ailab-dd-group"><p class="ailab-group-label">Retrieval &amp; RAG</p><ul><li><a class="ailab-proj" href="/RAG-service/">Multi-Tenant RAG Service<small>Qdrant, FastAPI, tenant isolation</small></a></li></ul></div><div class="ailab-dd-group"><p class="ailab-group-label">Research projects</p><ul><li><a class="ailab-proj" href="/oncotrace/">MedSparse OncoTrace<small>Launched on 7 December 2026</small></a></li><li><a class="ailab-proj" href="/Code-Mind-V2/">CodeMind V2<small>Source-available, 23 December 2026</small></a></li><li><a class="ailab-proj" href="/codemind/">CodeMind<small>Coding model</small></a></li></ul></div><div class="ailab-dd-group"><p class="ailab-group-label">Agents &amp; MCP</p><ul><li><a class="ailab-proj" href="/Multi-agents-using-LangGraph/">Multi-Agent Workflows with LangGraph<small>StateGraph, reducers, subgraphs</small></a></li><li><a class="ailab-proj" href="/Stock-market-trading-Application-using-MCP-langchain-langgraph/">MCP &amp; LangGraph Market Simulation<small>MCP servers and a ReAct tool loop</small></a></li></ul></div><div class="ailab-dd-group"><p class="ailab-group-label">Inference &amp; scale</p><ul><li><a class="ailab-proj" href="/Parallel-LLM-Inference/">Parallel LLM Batch Inference<small>Per-GPU replicas, ordered JSONL</small></a></li></ul></div></div></div><a class="ailab-dd-all" href="/#projects">Browse all 15 projects <span aria-hidden="true">→</span></a></div></details><a class="ailab-link" href="/research/">Research</a><a class="ailab-link" href="/oncotrace/">MedSparse OncoTrace</a><details class="ailab-dd ailab-dd-sm" data-menu="codemind"><summary class="ailab-link">CodeMind<svg class="ailab-chev" aria-hidden="true" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary><div class="ailab-dd-panel"><ul><li><a class="ailab-proj" href="/Code-Mind-V2/">CodeMind V2<small>Source-available, 23 December 2026</small></a></li><li><a class="ailab-proj" href="/Code-Mind/">CodeMind V1<small>Offline completion, setup and results</small></a></li><li><a class="ailab-proj" href="/codemind/">CodeMind overview<small>Compare V1 and V2</small></a></li></ul></div></details><a class="ailab-link" href="/playground/">Playground</a><a class="ailab-link" href="/contact.html">Contact</a><a class="ailab-gh" href="https://github.com/su394611-del" target="_blank" rel="noopener noreferrer"><svg class="ailab-ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .9C5.86.9.9 5.88.9 12.03c0 4.92 3.19 9.1 7.62 10.57.56.1.76-.24.76-.54v-2.11c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.02-.7.08-.68.08-.68 1.13.08 1.73 1.16 1.73 1.16 1.01 1.73 2.65 1.23 3.3.94.1-.73.39-1.23.72-1.52-2.47-.28-5.07-1.24-5.07-5.5 0-1.21.44-2.19 1.15-2.96-.12-.28-.5-1.4.11-2.91 0 0 .94-.3 3.06 1.13a10.67 10.67 0 0 1 5.58 0c2.12-1.44 3.05-1.13 3.05-1.13.61 1.51.23 2.63.11 2.91.72.77 1.15 1.75 1.15 2.97 0 4.26-2.6 5.21-5.08 5.49.4.35.75 1.04.75 2.1v3.12c0 .3.2.65.77.54 4.42-1.48 7.6-5.65 7.6-10.56C23.1 5.88 18.14.9 12 .9Z"/></svg><span>GitHub</span><span aria-hidden="true">↗</span></a></nav><details class="ailab-menu"><summary><svg class="ailab-menu-icon" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path class="ailab-burger" d="M2 4h12M2 8h12M2 12h12"/><path class="ailab-x" d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg><span>Menu</span></summary><nav class="ailab-menu-panel" aria-label="AI Lab menu"><p class="ailab-group-label">AI Lab</p><div class="ailab-menu-links"><a class="ailab-link" href="/">AI Lab home</a><a class="ailab-link" href="/#projects">All projects</a><a class="ailab-link" href="/research/">Research</a><a class="ailab-link" href="/oncotrace/">MedSparse OncoTrace</a><details class="ailab-sub" data-menu="codemind"><summary class="ailab-link">CodeMind<svg class="ailab-chev" aria-hidden="true" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary><div class="ailab-sub-panel"><ul><li><a class="ailab-proj" href="/Code-Mind-V2/">CodeMind V2<small>Source-available, 23 December 2026</small></a></li><li><a class="ailab-proj" href="/Code-Mind/">CodeMind V1<small>Offline completion, setup and results</small></a></li><li><a class="ailab-proj" href="/codemind/">CodeMind overview<small>Compare V1 and V2</small></a></li></ul></div></details><a class="ailab-link" href="/playground/">Playground</a><a class="ailab-link" href="/contact.html">Contact</a><a class="ailab-link" href="https://github.com/su394611-del" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div><p class="ailab-group-label">Projects</p><ul><li><a class="ailab-proj" href="/MedSparse-Healthcare-LLM-From-Scratch/">MedSparse Healthcare LLM<small>38.8M sparse MoE, trained from scratch</small></a></li><li><a class="ailab-proj" href="/RAG-service/">Multi-Tenant RAG Service<small>Qdrant, FastAPI, tenant isolation</small></a></li><li><a class="ailab-proj" href="/Multi-agents-using-LangGraph/">Multi-Agent Workflows with LangGraph<small>StateGraph, reducers, subgraphs</small></a></li><li><a class="ailab-proj" href="/Pre-training-and-Fine-tuning/">LLM Fine-Tuning &amp; Preference Optimization<small>LoRA, SFT, DPO and ORPO</small></a></li><li><a class="ailab-proj" href="/Distributed-Data-Parallel-Processing/" aria-current="page">Distributed LLM Training with PyTorch DDP<small>torchrun, Gloo/NCCL, LoRA</small></a></li><li><a class="ailab-proj" href="/Parallel-LLM-Inference/">Parallel LLM Batch Inference<small>Per-GPU replicas, ordered JSONL</small></a></li><li><a class="ailab-proj" href="/LLM-from-scratch/">Transformer Encoder from Scratch<small>Hand-built attention in PyTorch</small></a></li><li><a class="ailab-proj" href="/Full-Fine-Training-Pre-Training-Mid-Training/">DistilBERT Full vs. Frozen Fine-Tuning<small>Full encoder vs head-only training</small></a></li><li><a class="ailab-proj" href="/Transformers-Training/">Transformer Training &amp; Model Evaluation<small>DistilBERT classification walkthrough</small></a></li><li><a class="ailab-proj" href="/Stock-market-trading-Application-using-MCP-langchain-langgraph/">MCP &amp; LangGraph Market Simulation<small>MCP servers and a ReAct tool loop</small></a></li><li><a class="ailab-proj" href="https://huggingface.co/sudhanshu42844/my-tiny-llm" target="_blank" rel="noopener noreferrer">Tiny GPT-Style Language Model<span class="ailab-ext" aria-hidden="true"> ↗</span><small>1.06M parameters, on Hugging Face</small></a></li><li><a class="ailab-proj" href="https://huggingface.co/sudhanshu42844/medsparse-healthcare-miriad-sft" target="_blank" rel="noopener noreferrer">MedSparse MIRIAD SFT<span class="ailab-ext" aria-hidden="true"> ↗</span><small>Medical Q&amp;A checkpoint, on Hugging Face</small></a></li><li><a class="ailab-proj" href="/oncotrace/">MedSparse OncoTrace<small>Launched on 7 December 2026</small></a></li><li><a class="ailab-proj" href="/Code-Mind-V2/">CodeMind V2<small>Source-available, 23 December 2026</small></a></li><li><a class="ailab-proj" href="/codemind/">CodeMind<small>Coding model</small></a></li></ul></nav></details></div></header><!-- ailab:header:end -->
+<main id="ailab-content" tabindex="-1" class="cv doc">
+<p class="crumb"><a href="/Distributed-Data-Parallel-Processing/">Distributed LLM Training with PyTorch DDP</a></p>
+<h1>Flow diagrams</h1>
+<nav class="tabs" aria-label="Design pages"><a href="/Distributed-Data-Parallel-Processing/design/">System diagram</a><a href="/Distributed-Data-Parallel-Processing/design/flow/" aria-current=page>Flow diagrams</a><a href="/Distributed-Data-Parallel-Processing/design/hld/">High-level design</a><a href="/Distributed-Data-Parallel-Processing/design/lld/">Low-level design</a></nav>
+<article>
+<p>Each process, step by step. Zoom in, drag around, or select a box to see what it connects to.</p>
+<h2 id="one-training-step">1. One training step</h2>
+<p>How two ranks keep their models the same.</p>
+<div class="dia" tabindex="0" role="region" aria-label="Diagram: One training step"><pre class="mermaid" data-label="One training step diagram" data-w="1411" data-h="1341">
+sequenceDiagram
+    autonumber
+    participant L as torchrun
+    participant A as Rank 0
+    participant B as Rank 1
+    participant PG as Process group / collective
+    participant FS as Checkpoint store
+    L-&gt;&gt;A: Launch RANK=0, LOCAL_RANK=0
+    L-&gt;&gt;B: Launch RANK=1, LOCAL_RANK=1
+    A-&gt;&gt;PG: init_process_group(env://)
+    B-&gt;&gt;PG: init_process_group(env://)
+    Note over A,B: Initialize model replicas and per-rank DistributedSamplers
+    A-&gt;&gt;A: Forward and local loss
+    B-&gt;&gt;B: Forward and local loss
+    A-&gt;&gt;PG: backward(): gradient collectives
+    B-&gt;&gt;PG: backward(): gradient collectives
+    PG--&gt;&gt;A: synchronized averaged gradients
+    PG--&gt;&gt;B: synchronized averaged gradients
+    A-&gt;&gt;A: clip gradients + optimizer.step()
+    B-&gt;&gt;B: clip gradients + optimizer.step()
+    A-&gt;&gt;PG: all_reduce(loss) for logging
+    B-&gt;&gt;PG: all_reduce(loss) for logging
+    PG--&gt;&gt;A: global mean loss
+    A-&gt;&gt;FS: Save checkpoint or LoRA adapter
+    A-&gt;&gt;PG: barrier()
+    B-&gt;&gt;PG: barrier()
+    A-&gt;&gt;PG: destroy_process_group()
+    B-&gt;&gt;PG: destroy_process_group()
+</pre></div>
+<h2 id="program-states">2. Program states</h2>
+<p>The path through the program with one process or several.</p>
+<div class="dia" tabindex="0" role="region" aria-label="Diagram: Program states"><pre class="mermaid" data-label="Program states diagram" data-w="242" data-h="1246">
+stateDiagram-v2
+    [*] --&gt; ParseCLI
+    ParseCLI --&gt; ReadRankEnvironment
+    ReadRankEnvironment --&gt; ChooseDevice
+    ChooseDevice --&gt; InitGroup: world_size &gt; 1
+    ChooseDevice --&gt; PrepareData: world_size = 1
+    InitGroup --&gt; PrepareData
+    PrepareData --&gt; BuildModel
+    BuildModel --&gt; WrapDDP: world_size &gt; 1
+    BuildModel --&gt; Train: world_size = 1
+    WrapDDP --&gt; Train
+    Train --&gt; SaveRankZero
+    SaveRankZero --&gt; Barrier: world_size &gt; 1
+    SaveRankZero --&gt; End: world_size = 1
+    Barrier --&gt; DestroyGroup
+    DestroyGroup --&gt; End
+    End --&gt; [*]
+</pre></div>
+<h2 id="splitting-the-data">3. Splitting the data</h2>
+<p>How examples are shared between ranks and turned into batches.</p>
+<div class="dia" tabindex="0" role="region" aria-label="Diagram: Splitting the data"><pre class="mermaid" data-label="Splitting the data diagram" data-w="960" data-h="1005">
+flowchart TB
+    Text[&quot;Text lines x repeat&quot;] --&gt; DS[&quot;IndexedTextDataset: (record_id, text)&quot;]
+    DS --&gt; Split{&quot;World size &gt; 1?&quot;}
+    Split --&gt;|yes| Sampler[&quot;DistributedSampler, shuffle seed 2026; set_epoch&quot;]
+    Split --&gt;|no| Shuffle[&quot;Single-process DataLoader shuffle&quot;]
+    Sampler --&gt; R0[&quot;Rank 0 record indices&quot;]
+    Sampler --&gt; R1[&quot;Rank 1 record indices&quot;]
+    R0 --&gt; Loader0[&quot;DataLoader, batch_size per rank&quot;]
+    R1 --&gt; Loader1[&quot;DataLoader, batch_size per rank&quot;]
+    Shuffle --&gt; LoaderSingle[&quot;Single DataLoader&quot;]
+    Loader0 --&gt; Collator[&quot;Tiny byte collator or Qwen tokenizer collator&quot;]
+    Loader1 --&gt; Collator
+    LoaderSingle --&gt; Collator
+    Collator --&gt; Device[&quot;Tensor batches on CPU or local CUDA GPU&quot;]
+</pre></div>
+<h2 id="tiny-transformer">4. Tiny Transformer</h2>
+<p>The small model that runs without any downloads.</p>
+<div class="dia" tabindex="0" role="region" aria-label="Diagram: Tiny Transformer"><pre class="mermaid" data-label="Tiny Transformer diagram" data-w="972" data-h="876">
+flowchart TD
+    Text[&quot;UTF-8 text&quot;] --&gt; Bytes[&quot;Byte token IDs: bytes + 2, EOS=1, PAD=0&quot;]
+    Bytes --&gt; Emb[&quot;Token embedding: vocab 258, width 64&quot;]
+    Pos[&quot;Learned positions up to seq_len&quot;] --&gt; Sum[&quot;Sum embeddings&quot;]
+    Emb --&gt; Sum
+    Sum --&gt; Layer[&quot;1 TransformerEncoderLayer: 4 attention heads; FFN width 128&quot;]
+    Mask[&quot;Upper-triangular causal attention mask&quot;] --&gt; Layer
+    Layer --&gt; LN[&quot;LayerNorm&quot;] --&gt; Head[&quot;LM head: 64 to 258 logits&quot;]
+    Head --&gt; CE[&quot;Shifted next-token cross entropy&quot;]
+    Labels[&quot;Labels: pad positions ignored (-100)&quot;] --&gt; CE
+</pre></div>
+<h2 id="qwen-lora">5. Qwen LoRA</h2>
+<p>The optional mode that fine-tunes Qwen with small adapters.</p>
+<div class="dia" tabindex="0" role="region" aria-label="Diagram: Qwen LoRA"><pre class="mermaid" data-label="Qwen LoRA diagram" data-w="1013" data-h="751">
+flowchart TD
+    Text[&quot;Training examples&quot;] --&gt; Tok[&quot;AutoTokenizer: Qwen2.5-0.5B-Instruct&quot;]
+    Tok --&gt; Batch[&quot;input_ids, attention_mask, labels&quot;]
+    HF[&quot;Pretrained Qwen2.5-0.5B-Instruct&quot;] --&gt; PEFT[&quot;PEFT get_peft_model&quot;]
+    LoRA[&quot;LoRA r=8, alpha=16, dropout=0.05, q_proj and v_proj&quot;] --&gt; PEFT
+    PEFT --&gt; Model[&quot;Qwen + trainable LoRA adapters&quot;]
+    Batch --&gt; Loss[&quot;Causal LM loss on non-pad tokens&quot;]
+    Model --&gt; Loss
+    Loss --&gt; DDP[&quot;DDP across ranks if world_size &gt; 1&quot;]
+    DDP --&gt; Opt[&quot;AdamW updates adapter parameters&quot;]
+    Opt --&gt; Save[&quot;Rank 0: save_pretrained adapter + tokenizer&quot;]
+</pre></div>
+<h2 id="saving-the-result">6. Saving the result</h2>
+<p>Only rank 0 writes files. The other ranks wait for it.</p>
+<div class="dia" tabindex="0" role="region" aria-label="Diagram: Saving the result"><pre class="mermaid" data-label="Saving the result diagram" data-w="1539" data-h="296">
+flowchart LR
+    A[&quot;Training loop completed&quot;] --&gt; R{&quot;rank == 0?&quot;}
+    R --&gt;|yes tiny mode| C[&quot;torch.save: tiny_transformer.pt&quot;]
+    R --&gt;|yes qwen mode| D[&quot;PEFT save_pretrained + tokenizer.save_pretrained&quot;]
+    R --&gt;|no| E[&quot;Skip checkpoint write&quot;]
+    C --&gt; B[&quot;Distributed barrier if world_size &gt; 1&quot;]
+    D --&gt; B
+    E --&gt; B
+    B --&gt; X[&quot;destroy_process_group&quot;]
+</pre></div>
+<p>This page follows the <a target="_blank" rel="noopener noreferrer" href="https://github.com/su394611-del/Distributed-Data-Parallel-Processing/wiki">project wiki</a>.</p>
+</article>
+</main>
+<!-- ailab:footer:start --><footer class="ailab-footer"><section class="ailab-wrap ailab-invite" data-nosnippet aria-labelledby="ailab-invite-title"><div class="ailab-invite-copy"><p class="ailab-group-label">Open to collaboration</p><h2 class="ailab-invite-title" id="ailab-invite-title">Let’s build the next experiment together</h2><p class="ailab-invite-text">I invite researchers, engineers, and open-source contributors worldwide to collaborate on AI research, from sparse Mixture-of-Experts models and retrieval to agents and efficient training on consumer-grade and cloud GPUs.</p><p class="ailab-invite-text">I welcome inquiries about AI/ML engineering and research roles.</p></div><div class="ailab-invite-actions"><a class="ailab-invite-cta is-primary" href="/contact.html">Propose a collaboration <span aria-hidden="true">→</span></a><a class="ailab-invite-cta" href="/contact.html">Recruiter inquiries <span aria-hidden="true">→</span></a></div></section><div class="ailab-wrap ailab-footer-grid" data-columns="2"><div class="ailab-footer-brand" data-nosnippet><a class="ailab-wordmark" href="/" aria-label="SS AI Lab home">SS <span aria-hidden="true">✳</span></a><p class="ailab-footer-about">Sudhanshu Shukla&#x27;s AI Lab: hands-on engineering and research on language models, retrieval, agents, training and inference.</p></div><nav class="ailab-footer-col ailab-col-projects" aria-label="Projects"><p class="ailab-group-label">Projects</p><ul><li><a href="/MedSparse-Healthcare-LLM-From-Scratch/">MedSparse Healthcare LLM</a></li><li><a href="/RAG-service/">Multi-Tenant RAG Service</a></li><li><a href="/Multi-agents-using-LangGraph/">Multi-Agent Workflows with LangGraph</a></li><li><a href="/Pre-training-and-Fine-tuning/">LLM Fine-Tuning &amp; Preference Optimization</a></li><li><a href="/Distributed-Data-Parallel-Processing/">Distributed LLM Training with PyTorch DDP</a></li><li><a href="/Parallel-LLM-Inference/">Parallel LLM Batch Inference</a></li><li><a href="/LLM-from-scratch/">Transformer Encoder from Scratch</a></li><li><a href="/Full-Fine-Training-Pre-Training-Mid-Training/">DistilBERT Full vs. Frozen Fine-Tuning</a></li><li><a href="/Transformers-Training/">Transformer Training &amp; Model Evaluation</a></li><li><a href="/Stock-market-trading-Application-using-MCP-langchain-langgraph/">MCP &amp; LangGraph Market Simulation</a></li><li><a href="https://huggingface.co/sudhanshu42844/my-tiny-llm" target="_blank" rel="noopener noreferrer">Tiny GPT-Style Language Model<span class="ailab-ext" aria-hidden="true"> ↗</span></a></li><li><a href="https://huggingface.co/sudhanshu42844/medsparse-healthcare-miriad-sft" target="_blank" rel="noopener noreferrer">MedSparse MIRIAD SFT<span class="ailab-ext" aria-hidden="true"> ↗</span></a></li><li><a href="/oncotrace/">MedSparse OncoTrace</a></li><li><a href="/Code-Mind-V2/">CodeMind V2</a></li><li><a href="/codemind/">CodeMind</a></li></ul></nav><nav class="ailab-footer-col ailab-col-lab" aria-label="AI Lab pages"><p class="ailab-group-label">AI Lab</p><ul><li><a href="/">AI Lab home</a></li><li><a href="/research/">Research</a></li><li><a href="/playground/">Model playground</a></li><li><a href="/codemind/">CodeMind</a></li><li><a href="/Code-Mind-V2/">CodeMind V2</a></li><li><a href="/oncotrace/">MedSparse OncoTrace</a></li><li><a href="/sudhanshu-shukla/">About Sudhanshu Shukla</a></li><li><a href="/orcid/">ORCID and publications</a></li><li><a href="https://orcid.org/0009-0008-1660-1544" target="_blank" rel="noopener noreferrer">ORCID 0009-0008-1660-1544 <span aria-hidden="true">↗</span></a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/sitemap.xml">Sitemap</a></li></ul></nav><nav class="ailab-footer-col" aria-label="Elsewhere"><p class="ailab-group-label">Elsewhere</p><ul><li><a href="https://github.com/su394611-del" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></li><li><a href="https://huggingface.co/sudhanshu42844" target="_blank" rel="noopener noreferrer">Hugging Face <span aria-hidden="true">↗</span></a></li><li><a href="https://pypi.org/project/medsparse-playground/" target="_blank" rel="noopener noreferrer">PyPI: medsparse-playground <span aria-hidden="true">↗</span></a></li></ul></nav></div><div class="ailab-wrap ailab-footer-bottom"><p>© 2026 Sudhanshu Shukla. Source code is Apache-2.0 unless a repository says otherwise; see each repository for third-party notices.</p><div class="ailab-footer-actions"><span class="ailab-privacy-slot" data-privacy-settings></span><a class="ailab-top-link" href="/feed.xml" type="application/rss+xml"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="19" r="2" fill="currentColor"/><path d="M3 10a11 11 0 0 1 11 11M3 4a17 17 0 0 1 17 17" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg> RSS Feed</a><a class="ailab-top-link" href="#ailab-top">Back to top <span aria-hidden="true">↑</span></a></div></div></footer><!-- ailab:footer:end -->
+</body>
+</html>

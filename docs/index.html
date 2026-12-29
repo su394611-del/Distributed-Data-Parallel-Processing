@@ -57,7 +57,7 @@
 <!-- diagrams:start · from the project wiki, by su394611-del.github.io/tools/diagrams/build.py -->
 <div class="dia-set" v-pre>
 <h3 class="dia-heading">Interactive diagrams</h3>
-<p class="dia-lead">Zoom in, drag around, or select a box to see what it connects to. More in the <a href="https://github.com/su394611-del/Distributed-Data-Parallel-Processing/wiki" target="_blank" rel="noopener noreferrer">project wiki</a>.</p>
+<p class="dia-lead">Zoom in, drag around, or select a box to see what it connects to. For more, see the <a href="/Distributed-Data-Parallel-Processing/design/">system diagram</a>, <a href="/Distributed-Data-Parallel-Processing/design/flow/">flow diagrams</a>, <a href="/Distributed-Data-Parallel-Processing/design/hld/">high-level design</a>, <a href="/Distributed-Data-Parallel-Processing/design/lld/">low-level design</a> and <a href="https://github.com/su394611-del/Distributed-Data-Parallel-Processing/wiki" target="_blank" rel="noopener noreferrer">project wiki</a>.</p>
 <div class="dia-tabs" role="tablist" aria-label="Diagrams" hidden><button type="button" role="tab" id="dia-tab-1" aria-controls="dia-panel-1">Two-rank training</button><button type="button" role="tab" id="dia-tab-2" aria-controls="dia-panel-2">Components</button><button type="button" role="tab" id="dia-tab-3" aria-controls="dia-panel-3">Training step</button></div>
 <div class="dia-panel" id="dia-panel-1" role="tabpanel" aria-labelledby="dia-tab-1">
 <p class="dia-cap">Two processes train full copies of the model and average their gradients.</p>
@@ -91,8 +91,8 @@ flowchart TB
 classDiagram
     class IndexedTextDataset {
       +texts: list~str~
-      +__len__() int
-      +__getitem__(index) tuple
+      +\_\_len\_\_() int
+      +\_\_getitem\_\_(index) tuple
     }
     class TinyCausalTransformer {
       +token_emb: Embedding
@@ -106,7 +106,7 @@ classDiagram
       +set_epoch(epoch)
     }
     class DataLoader {
-      +__iter__()
+      +\_\_iter\_\_()
     }
     class DistributedDataParallel {
       +forward()
