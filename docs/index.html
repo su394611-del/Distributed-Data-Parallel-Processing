@@ -33,6 +33,7 @@
 <link rel="stylesheet" href="ai-lab-home-navigation.css">
 <!-- ailab:head:start --><script defer src="/assets/vue-3.5.13.global.prod.js"></script><link rel="stylesheet" href="/assets/ailab-chrome.css?v=20261223-p16"><script src="/assets/ailab-chrome.js?v=20261223-p16" defer></script><script defer src="/assets/privacy.js?v=20261124-consent2"></script><link rel="alternate" type="application/rss+xml" title="Sudhanshu Shukla’s AI Lab" href="https://su394611-del.github.io/feed.xml"><!-- ailab:head:end -->
 <link rel="stylesheet" href="page-details.css">
+<link rel="stylesheet" href="/assets/diagrams/diagrams.css?v=20261230-1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -52,7 +53,117 @@
 <article class="feature"><div class="ico" aria-hidden="true">✎</div><h3>Custom corpus support</h3><p>Supply UTF-8 text samples, one per line, using <code>--corpus-file</code> to replace the built-in teaching corpus.</p><div class="chips"><span class="chip">UTF-8</span><span class="chip">CLI</span></div></article>
 <article class="feature"><div class="ico" aria-hidden="true">↓</div><h3>Checkpoints and adapters</h3><p>Rank zero saves a tiny-model checkpoint or the Qwen LoRA adapters, keeping per-rank file writes coordinated.</p><div class="chips"><span class="chip">rank 0</span><span class="chip">save_pretrained</span></div></article>
 </div></section>
-<section class="wrap section" id="architecture" aria-labelledby="architecture-title"><div class="heading"><div><p class="kicker">02 / SYSTEM ARCHITECTURE</p><h2 id="architecture-title">From launch to synchronized weights.</h2><p class="desc">The pipeline below follows the implementation's control flow. DDP is data parallelism: workers use different data, while each keeps the complete model.</p></div></div><div class="flowgrid"><div class="step"><span class="step-number">01 / LAUNCH</span><strong>torchrun</strong><p>Starts worker processes and provides rank metadata.</p></div><div class="step"><span class="step-number">02 / CONNECT</span><strong>Process group</strong><p>Initializes Gloo or NCCL as appropriate.</p></div><div class="step"><span class="step-number">03 / SHARD</span><strong>Data sampler</strong><p>Assigns training examples to each rank.</p></div><div class="step"><span class="step-number">04 / TRAIN</span><strong>Forward &amp; loss</strong><p>Computes next-token loss on local batches.</p></div><div class="step"><span class="step-number">05 / SYNC</span><strong>DDP gradients</strong><p>Coordinates gradient reduction during backward.</p></div><div class="step"><span class="step-number">06 / SAVE</span><strong>Rank zero</strong><p>Writes model checkpoint or adapters to disk.</p></div></div><div class="widecallout"><div class="i" aria-hidden="true">i</div><div><b>DDP replicates; it does not combine GPU memory.</b><p>Two 4 GB GPUs do not create an 8 GB memory pool for one model. For models that do not fit on one device, look into FSDP, tensor parallelism, or other forms of model sharding. The code here is an example of DDP, not those other strategies.</p></div></div></section>
+<section class="wrap section" id="architecture" aria-labelledby="architecture-title"><div class="heading"><div><p class="kicker">02 / SYSTEM ARCHITECTURE</p><h2 id="architecture-title">From launch to synchronized weights.</h2><p class="desc">The pipeline below follows the implementation's control flow. DDP is data parallelism: workers use different data, while each keeps the complete model.</p></div></div><div class="flowgrid"><div class="step"><span class="step-number">01 / LAUNCH</span><strong>torchrun</strong><p>Starts worker processes and provides rank metadata.</p></div><div class="step"><span class="step-number">02 / CONNECT</span><strong>Process group</strong><p>Initializes Gloo or NCCL as appropriate.</p></div><div class="step"><span class="step-number">03 / SHARD</span><strong>Data sampler</strong><p>Assigns training examples to each rank.</p></div><div class="step"><span class="step-number">04 / TRAIN</span><strong>Forward &amp; loss</strong><p>Computes next-token loss on local batches.</p></div><div class="step"><span class="step-number">05 / SYNC</span><strong>DDP gradients</strong><p>Coordinates gradient reduction during backward.</p></div><div class="step"><span class="step-number">06 / SAVE</span><strong>Rank zero</strong><p>Writes model checkpoint or adapters to disk.</p></div></div>
+<!-- diagrams:start · from the project wiki, by su394611-del.github.io/tools/diagrams/build.py -->
+<div class="dia-set" v-pre>
+<h3 class="dia-heading">Interactive diagrams</h3>
+<p class="dia-lead">Zoom in, drag around, or select a box to see what it connects to. More in the <a href="https://github.com/su394611-del/Distributed-Data-Parallel-Processing/wiki" target="_blank" rel="noopener noreferrer">project wiki</a>.</p>
+<div class="dia-tabs" role="tablist" aria-label="Diagrams" hidden><button type="button" role="tab" id="dia-tab-1" aria-controls="dia-panel-1">Two-rank training</button><button type="button" role="tab" id="dia-tab-2" aria-controls="dia-panel-2">Components</button><button type="button" role="tab" id="dia-tab-3" aria-controls="dia-panel-3">Training step</button></div>
+<div class="dia-panel" id="dia-panel-1" role="tabpanel" aria-labelledby="dia-tab-1">
+<p class="dia-cap">Two processes train full copies of the model and average their gradients.</p>
+<div class="dia" tabindex="0" role="region" aria-label="Diagram: Two-rank training"><pre class="mermaid" data-label="Two-rank training diagram" data-w="1338" data-h="1181">
+flowchart TB
+    User[&quot;CLI flags / notebook&quot;] --&gt; Torchrun[&quot;torchrun: RANK, LOCAL_RANK, WORLD_SIZE&quot;]
+    Corpus[&quot;Local corpus / built-in examples&quot;] --&gt; Dataset[&quot;IndexedTextDataset&quot;]
+    Torchrun --&gt; R0[&quot;Rank 0 process&quot;]
+    Torchrun --&gt; R1[&quot;Rank 1 process (when world_size &gt;= 2)&quot;]
+    Dataset --&gt; S0[&quot;DistributedSampler rank 0&quot;]
+    Dataset --&gt; S1[&quot;DistributedSampler rank 1&quot;]
+    S0 --&gt; R0
+    S1 --&gt; R1
+    subgraph Replica0[&quot;Rank 0: full model replica&quot;]
+      R0 --&gt; C0[&quot;Collate and tokenize&quot;] --&gt; F0[&quot;Forward + local loss&quot;] --&gt; B0[&quot;Backward&quot;] --&gt; O0[&quot;AdamW update&quot;]
+    end
+    subgraph Replica1[&quot;Rank 1: full model replica&quot;]
+      R1 --&gt; C1[&quot;Collate and tokenize&quot;] --&gt; F1[&quot;Forward + local loss&quot;] --&gt; B1[&quot;Backward&quot;] --&gt; O1[&quot;AdamW update&quot;]
+    end
+    B0 &lt;--&gt;|&quot;DDP gradient AllReduce&quot;| B1
+    F0 -. &quot;Separate loss averaging&quot; .-&gt; Metrics[&quot;AllReduce reported mean loss&quot;]
+    F1 -. &quot;Separate loss averaging&quot; .-&gt; Metrics
+    O0 --&gt; Save[&quot;Rank 0 saves checkpoint / adapters&quot;]
+    O1 -. &quot;No save&quot; .-&gt; Done[&quot;Barrier and cleanup&quot;]
+    Save --&gt; Done
+</pre></div>
+</div>
+<div class="dia-panel" id="dia-panel-2" role="tabpanel" aria-labelledby="dia-tab-2">
+<p class="dia-cap">The dataset, sampler, model and optimizer classes, and how they connect.</p>
+<div class="dia" tabindex="0" role="region" aria-label="Diagram: Components"><pre class="mermaid" data-label="Components diagram" data-w="715" data-h="1112">
+classDiagram
+    class IndexedTextDataset {
+      +texts: list~str~
+      +__len__() int
+      +__getitem__(index) tuple
+    }
+    class TinyCausalTransformer {
+      +token_emb: Embedding
+      +pos_emb: Embedding
+      +encoder: TransformerEncoder
+      +norm: LayerNorm
+      +lm_head: Linear
+      +forward(input_ids, labels) loss
+    }
+    class DistributedSampler {
+      +set_epoch(epoch)
+    }
+    class DataLoader {
+      +__iter__()
+    }
+    class DistributedDataParallel {
+      +forward()
+      +synchronize_gradients()
+    }
+    class AdamW {
+      +zero_grad()
+      +step()
+    }
+    class PEFT_LoRA {
+      +get_peft_model()
+      +save_pretrained()
+    }
+    IndexedTextDataset --&gt; DataLoader : source of examples
+    DistributedSampler --&gt; DataLoader : per-rank subset
+    DataLoader --&gt; TinyCausalTransformer : tiny mode tensors
+    TinyCausalTransformer ..&gt; DistributedDataParallel : wrapped if world size &gt; 1
+    PEFT_LoRA ..&gt; DistributedDataParallel : qwen mode model wrapped
+    DistributedDataParallel --&gt; AdamW : trainable parameters
+</pre></div>
+</div>
+<div class="dia-panel" id="dia-panel-3" role="tabpanel" aria-labelledby="dia-tab-3">
+<p class="dia-cap">One training step across two ranks, from launch to checkpoint.</p>
+<div class="dia" tabindex="0" role="region" aria-label="Diagram: Training step"><pre class="mermaid" data-label="Training step diagram" data-w="1411" data-h="1341">
+sequenceDiagram
+    autonumber
+    participant L as torchrun
+    participant A as Rank 0
+    participant B as Rank 1
+    participant PG as Process group / collective
+    participant FS as Checkpoint store
+    L-&gt;&gt;A: Launch RANK=0, LOCAL_RANK=0
+    L-&gt;&gt;B: Launch RANK=1, LOCAL_RANK=1
+    A-&gt;&gt;PG: init_process_group(env://)
+    B-&gt;&gt;PG: init_process_group(env://)
+    Note over A,B: Initialize model replicas and per-rank DistributedSamplers
+    A-&gt;&gt;A: Forward and local loss
+    B-&gt;&gt;B: Forward and local loss
+    A-&gt;&gt;PG: backward(): gradient collectives
+    B-&gt;&gt;PG: backward(): gradient collectives
+    PG--&gt;&gt;A: synchronized averaged gradients
+    PG--&gt;&gt;B: synchronized averaged gradients
+    A-&gt;&gt;A: clip gradients + optimizer.step()
+    B-&gt;&gt;B: clip gradients + optimizer.step()
+    A-&gt;&gt;PG: all_reduce(loss) for logging
+    B-&gt;&gt;PG: all_reduce(loss) for logging
+    PG--&gt;&gt;A: global mean loss
+    A-&gt;&gt;FS: Save checkpoint or LoRA adapter
+    A-&gt;&gt;PG: barrier()
+    B-&gt;&gt;PG: barrier()
+    A-&gt;&gt;PG: destroy_process_group()
+    B-&gt;&gt;PG: destroy_process_group()
+</pre></div>
+</div>
+</div>
+<!-- diagrams:end -->
+<div class="widecallout"><div class="i" aria-hidden="true">i</div><div><b>DDP replicates; it does not combine GPU memory.</b><p>Two 4 GB GPUs do not create an 8 GB memory pool for one model. For models that do not fit on one device, look into FSDP, tensor parallelism, or other forms of model sharding. The code here is an example of DDP, not those other strategies.</p></div></div></section>
 <section class="wrap section" id="workflows" aria-labelledby="workflows-title"><div class="heading"><div><p class="kicker">03 / TWO TRAINING PATHS</p><h2 id="workflows-title">One orchestration pattern, two models.</h2><p class="desc">The same distributed launch concepts are exercised with a tiny model and a pretrained Qwen checkpoint.</p></div></div><div class="twocol"><article class="mode"><span class="modetag">PATH A / NO MODEL DOWNLOAD</span><h3>Tiny causal Transformer</h3><p>Train a small byte-level autoregressive model with learned token and positional embeddings, one Transformer encoder block with causal masking, and a next-token training objective.</p><ul><li>Runs on CPU without a pretrained-model download</li><li>Can demonstrate two ranks with Gloo</li><li>Uses a small built-in corpus or a text file</li><li>Writes <code>tiny_transformer.pt</code> on rank zero</li></ul></article><article class="mode"><span class="modetag">PATH B / CUDA-ORIENTED</span><h3>Qwen2.5 + LoRA</h3><p>Load <code>Qwen/Qwen2.5-0.5B-Instruct</code> and configure PEFT LoRA adapters for parameter-efficient next-token training on the provided text corpus.</p><ul><li>Adapter targets: <code>q_proj</code> and <code>v_proj</code></li><li>LoRA rank 8, alpha 16, dropout 0.05</li><li>Runs with one GPU or multiple CUDA workers where supported</li><li>Saves adapters and tokenizer from rank zero</li></ul></article></div></section>
 <section class="wrap section" id="comparison" aria-labelledby="comparison-title"><div class="heading"><div><p class="kicker">04 / HARDWARE &amp; VALIDATION</p><h2 id="comparison-title">Know what is demonstrated.</h2><p class="desc">These are repository-documented capabilities and test statements, not invented benchmark scores.</p></div></div><div class="tablewrap"><table><caption class="sr-only">Training modes, hardware, backend, and verification status</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Backend</th><th scope="col">Hardware</th><th scope="col">Evidence</th></tr></thead><tbody><tr><td>1-rank tiny model</td><td>Local (no process group)</td><td>CPU</td><td>README reports completed 2-step test and checkpoint</td></tr><tr><td>2-rank tiny model</td><td>Gloo</td><td>CPU</td><td>README reports completed 2-rank test and checkpoint</td></tr><tr><td>Qwen LoRA (1 rank)</td><td>Local CUDA process</td><td>One suitable GPU</td><td>Runnable code path; no published GPU execution result</td></tr><tr><td>Qwen LoRA (multiple ranks)</td><td>NCCL on Linux CUDA</td><td>At least two supported GPUs</td><td>Example launch path; physical multi-GPU results not reported</td></tr></tbody></table></div></section>
 <section class="wrap section" id="quickstart" aria-labelledby="quickstart-title"><div class="heading"><div><p class="kicker">05 / GETTING STARTED</p><h2 id="quickstart-title">Run a distributed training example.</h2><p class="desc">Start on CPU to learn rank synchronization. Move to pretrained-model LoRA mode only after checking available CUDA devices and memory.</p></div><span class="right-note">TERMINAL / POWERSHELL</span></div><div class="commandgrid"><div><div class="terminal"><div class="term-head"><span>WINDOWS POWERSHELL · INSTALL</span><button type="button" class="copy" data-copy-target="install-command" aria-label="Copy PowerShell installation commands">Copy</button></div><pre><code id="install-command">git clone https://github.com/su394611-del/Distributed-Data-Parallel-Processing.git
@@ -79,4 +190,6 @@ py -3.12 -m venv .venv
 <script src="page-behavior.js"></script>
 <script src="contact-frame.js"></script>
 
+<script defer src="/assets/diagrams/view.js?v=20261230-1"></script>
+<script defer src="/assets/diagrams/diagrams.js?v=20261230-1"></script>
 </body></html>
